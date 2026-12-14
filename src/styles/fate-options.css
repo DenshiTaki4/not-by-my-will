@@ -1,0 +1,9 @@
+ .fate-open { display:block; width:100%; padding:0; cursor:pointer; }
+.fate-open:focus-visible { outline:2px solid #e9ce94; outline-offset:3px; }
+.fate-options { margin:24px 0; padding:18px; border:1px solid #665139; background:#15101e; color:#e9ce94; animation:fate-appear .25s ease-out; }
+.fate-options button { display:block; width:100%; margin:10px 0; padding:14px; border:1px solid #665139; background:#21132f; color:#f4ebdd; font:inherit; cursor:pointer; }
+.fate-options button[aria-pressed=true] { border-color:#e9ce94; background:#49351d; }
+.fate-options button:hover { border-color:#c9a45d; }
+.fate-deck small { overflow-wrap:anywhere; }
+@keyframes fate-appear { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce){ .fate-options { animation:none; } }

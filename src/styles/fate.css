@@ -1,0 +1,178 @@
+/* =========================
+   THE CIRCLE OF FATE
+   ========================= */
+
+.fate-selection-panel {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fate-intro {
+  color: #c4b8ce;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 16px 0 30px;
+}
+
+.fate-target {
+  position: relative;
+  padding: 24px 12px;
+  margin-bottom: 30px;
+  border-top: 1px solid #c9a45d33;
+  border-bottom: 1px solid #c9a45d33;
+  background: radial-gradient(ellipse at center, #753bb522, transparent 70%);
+}
+
+.fate-target > p {
+  color: #c4b8ce;
+  font-size: 14px;
+}
+
+.fate-target-portrait {
+  width: 150px;
+  aspect-ratio: 3 / 4;
+  margin: 20px auto;
+  padding: 5px;
+  border: 1px solid #c9a45d;
+  box-shadow:
+    0 0 25px #753bb533,
+    0 0 8px #c9a45d33;
+}
+
+.fate-target-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.fate-target h2 {
+  color: #e9ce94;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.fate-target > span {
+  color: #b9a9c8;
+  font-size: 12px;
+}
+
+.fate-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fate-deck {
+  min-width: 0;
+  text-align: center;
+}
+
+.fate-deck-art {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid #665139;
+  background: #15101e;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+
+.fate-deck-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fate-deck-art:hover {
+  transform: translateY(-5px);
+  border-color: #c9a45d;
+  box-shadow: 0 0 24px #753bb544;
+}
+
+.fate-deck h3 {
+  color: #e9ce94;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+
+.fate-deck small {
+  color: #b6a7c0;
+  font-size: 11px;
+}
+
+.fate-selection-progress {
+  margin: 32px 0 24px;
+  padding: 20px 0;
+  border-top: 1px solid #c9a45d33;
+}
+
+.fate-selection-progress span {
+  display: block;
+  color: #c4b8ce;
+  font-size: 13px;
+}
+
+.fate-selection-progress strong {
+  display: block;
+  color: #e9ce94;
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+.fate-progress-track {
+  height: 4px;
+  background: #38284e;
+  border-radius: 2px;
+}
+
+.fate-seal-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px;
+  border: 1px solid #c9a45d;
+  background: linear-gradient(135deg, #21132f, #481b2b);
+  color: #e9ce94;
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+}
+
+.fate-seal-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fate-secret-note {
+  color: #b9a9c8;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .fate-deck-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fate-target-portrait {
+    width: 120px;
+  }
+
+  .fate-deck h3 {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .fate-deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,436 @@
+[
+  {
+    "path": "/assets/backgrounds/main.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 313964,
+    "alpha": false
+  },
+  {
+    "path": "/assets/backgrounds/mobile.webp",
+    "width": 941,
+    "height": 1672,
+    "bytes": 309010,
+    "alpha": false
+  },
+  {
+    "path": "/assets/backgrounds/mobile-alt.webp",
+    "width": 941,
+    "height": 1672,
+    "bytes": 254194,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-01.webp",
+    "width": 256,
+    "height": 501,
+    "bytes": 43438,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-02.webp",
+    "width": 256,
+    "height": 501,
+    "bytes": 45032,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-03.webp",
+    "width": 256,
+    "height": 501,
+    "bytes": 46898,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-04.webp",
+    "width": 256,
+    "height": 501,
+    "bytes": 42784,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-05.webp",
+    "width": 256,
+    "height": 501,
+    "bytes": 45688,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-06.webp",
+    "width": 256,
+    "height": 501,
+    "bytes": 41514,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-07.webp",
+    "width": 256,
+    "height": 513,
+    "bytes": 45288,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-08.webp",
+    "width": 256,
+    "height": 513,
+    "bytes": 40830,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-09.webp",
+    "width": 256,
+    "height": 513,
+    "bytes": 43602,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-10.webp",
+    "width": 256,
+    "height": 513,
+    "bytes": 40574,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-11.webp",
+    "width": 256,
+    "height": 513,
+    "bytes": 52730,
+    "alpha": false
+  },
+  {
+    "path": "/assets/characters/portrait-12.webp",
+    "width": 256,
+    "height": 513,
+    "bytes": 44634,
+    "alpha": false
+  },
+  {
+    "path": "/assets/oracle/emblem-panel.webp",
+    "width": 768,
+    "height": 477,
+    "bytes": 114206,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/oracle-portrait.webp",
+    "width": 732,
+    "height": 477,
+    "bytes": 137182,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/merchant.webp",
+    "width": 288,
+    "height": 488,
+    "bytes": 47820,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/puppeteer.webp",
+    "width": 283,
+    "height": 488,
+    "bytes": 47418,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/chronicler.webp",
+    "width": 282,
+    "height": 488,
+    "bytes": 43682,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/chaos-herald.webp",
+    "width": 280,
+    "height": 488,
+    "bytes": 43084,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/keeper-of-secrets.webp",
+    "width": 289,
+    "height": 488,
+    "bytes": 48424,
+    "alpha": false
+  },
+  {
+    "path": "/assets/npc/oracle.png",
+    "width": 1145,
+    "height": 1374,
+    "bytes": 2743299,
+    "alpha": true
+  },
+  {
+    "path": "/assets/cards/profession.webp",
+    "width": 294,
+    "height": 575,
+    "bytes": 79770,
+    "alpha": false
+  },
+  {
+    "path": "/assets/cards/companion.webp",
+    "width": 287,
+    "height": 575,
+    "bytes": 71872,
+    "alpha": false
+  },
+  {
+    "path": "/assets/cards/artifact.webp",
+    "width": 290,
+    "height": 575,
+    "bytes": 80554,
+    "alpha": false
+  },
+  {
+    "path": "/assets/cards/ability.webp",
+    "width": 288,
+    "height": 575,
+    "bytes": 74298,
+    "alpha": false
+  },
+  {
+    "path": "/assets/cards/weakness.webp",
+    "width": 292,
+    "height": 575,
+    "bytes": 75682,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/frame-arch.png",
+    "width": 308,
+    "height": 410,
+    "bytes": 234996,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/frame-oval.png",
+    "width": 272,
+    "height": 411,
+    "bytes": 221650,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/frame-square.png",
+    "width": 346,
+    "height": 406,
+    "bytes": 242083,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/frame-cathedral.png",
+    "width": 259,
+    "height": 403,
+    "bytes": 205951,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/frame-circle.png",
+    "width": 340,
+    "height": 411,
+    "bytes": 242637,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/winged-eye.png",
+    "width": 551,
+    "height": 215,
+    "bytes": 240819,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/hourglass.png",
+    "width": 118,
+    "height": 250,
+    "bytes": 70438,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/armillary.png",
+    "width": 208,
+    "height": 232,
+    "bytes": 112518,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/key.png",
+    "width": 207,
+    "height": 97,
+    "bytes": 46956,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/crystals.png",
+    "width": 191,
+    "height": 226,
+    "bytes": 101878,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/seal.png",
+    "width": 101,
+    "height": 167,
+    "bytes": 38656,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/lantern.png",
+    "width": 125,
+    "height": 385,
+    "bytes": 105240,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/moon-phases.png",
+    "width": 192,
+    "height": 65,
+    "bytes": 27545,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/star.png",
+    "width": 141,
+    "height": 134,
+    "bytes": 37408,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/sun.png",
+    "width": 220,
+    "height": 211,
+    "bytes": 109061,
+    "alpha": true
+  },
+  {
+    "path": "/assets/oracle/main.png",
+    "width": 551,
+    "height": 215,
+    "bytes": 240819,
+    "alpha": true
+  },
+  {
+    "path": "/assets/ui/panel-01.webp",
+    "width": 246,
+    "height": 350,
+    "bytes": 30174,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/panel-02.webp",
+    "width": 221,
+    "height": 350,
+    "bytes": 25088,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/panel-03.webp",
+    "width": 216,
+    "height": 350,
+    "bytes": 27102,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/panel-04.webp",
+    "width": 201,
+    "height": 350,
+    "bytes": 23872,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/panel-05.webp",
+    "width": 198,
+    "height": 350,
+    "bytes": 21660,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/banner-01.webp",
+    "width": 350,
+    "height": 86,
+    "bytes": 7730,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/banner-02.webp",
+    "width": 350,
+    "height": 54,
+    "bytes": 3528,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/banner-03.webp",
+    "width": 350,
+    "height": 47,
+    "bytes": 5644,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/banner-04.webp",
+    "width": 350,
+    "height": 72,
+    "bytes": 6862,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/banner-05.webp",
+    "width": 350,
+    "height": 69,
+    "bytes": 7480,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-01.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2216,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-02.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2194,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-03.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2246,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-04.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2276,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-05.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2276,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-06.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2260,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-07.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2230,
+    "alpha": false
+  },
+  {
+    "path": "/assets/ui/icon-08.webp",
+    "width": 73,
+    "height": 73,
+    "bytes": 2026,
+    "alpha": false
+  }
+]

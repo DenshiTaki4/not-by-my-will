@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+
+  /* Основная палитра */
+  --obsidian: #090710;
+  --amethyst: #21132f;
+  --burgundy: #481b2b;
+  --blood-rose: #702d42;
+  --ash: #77737f;
+  --gold: #c9a45d;
+  --gold-light: #e9ce94;
+  --astral: #c4a2ef;
+  --parchment: #f4ebdd;
+
+  /* Поверхности */
+  --surface: #15101e;
+  --surface-raised: #20172b;
+  --surface-glass: rgba(21, 16, 30, 0.88);
+
+  /* Текст */
+  --text-primary: #f4ebdd;
+  --text-secondary: #c4b8ce;
+  --text-muted: #aaa2b5;
+
+  /* Рамки */
+  --border-gold: rgba(201, 164, 93, 0.42);
+  --border-subtle: rgba(201, 164, 93, 0.16);
+
+  /* Состояния */
+  --success: #9bc5b2;
+  --danger: #ef9ba9;
+
+  /* Свечение */
+  --glow-gold: 0 0 24px rgba(201, 164, 93, 0.15);
+  --glow-astral: 0 0 35px rgba(150, 85, 220, 0.22);
+
+  /* Типографика */
+  --font-heading: "Cinzel", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Inter", Arial, sans-serif;
+
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  color: var(--text-primary);
+  background: var(--obsidian);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--obsidian);
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  font-weight: 500;
+  margin: 0;
+}
+
+p {
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--astral);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--burgundy);
+  color: var(--parchment);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #514331;
+  border-radius: 4px;
+}

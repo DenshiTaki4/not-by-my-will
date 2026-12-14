@@ -1,0 +1,552 @@
+/* =========================
+   ASTRAL GOTHIC — BACKGROUND
+   ========================= */
+
+.astral-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--obsidian);
+}
+
+.astral-landscape {
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/backgrounds/main.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.astral-nebula {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(
+      ellipse at 30% 25%,
+      rgba(117, 59, 181, 0.18),
+      transparent 50%
+    ),
+    radial-gradient(ellipse at 85% 75%, rgba(72, 27, 43, 0.12), transparent 45%);
+  animation: nebula-drift 28s ease-in-out infinite;
+}
+
+.astral-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 10%,
+      rgba(9, 7, 16, 0.55) 100%
+    ),
+    linear-gradient(180deg, rgba(9, 7, 16, 0.12), rgba(9, 7, 16, 0.65));
+}
+
+.astral-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ash-particle {
+  position: absolute;
+  top: 0;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: #b3a9ba;
+  opacity: 0;
+  animation: ash-fall linear infinite;
+}
+
+.ash-particle:nth-child(5n) {
+  background: var(--gold);
+  box-shadow: 0 0 5px var(--gold);
+}
+
+/* =========================
+   ARTWORK ORACLE
+   ========================= */
+
+.oracle-artwork {
+  position: relative;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.oracle-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 3;
+  filter: drop-shadow(0 0 15px rgba(201, 164, 93, 0.3));
+}
+
+.oracle-halo {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(117, 59, 181, 0.32),
+    transparent 70%
+  );
+  animation: oracle-pulse 6s ease-in-out infinite;
+}
+
+.oracle-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.oracle-orbit-outer {
+  inset: 9%;
+  border: 1px dashed rgba(201, 164, 93, 0.6);
+  animation: astral-rotation 90s linear infinite;
+}
+
+.oracle-orbit-inner {
+  inset: 17%;
+  border: 1px dotted rgba(196, 162, 239, 0.5);
+  animation: astral-rotation 55s linear infinite reverse;
+}
+
+.oracle-energy {
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(196, 162, 239, 0.15),
+    transparent 65%
+  );
+  z-index: 4;
+  animation: oracle-pulse 5s ease-in-out infinite;
+}
+
+.oracle-artwork.is-active .oracle-orbit-outer {
+  animation-duration: 18s;
+}
+
+.oracle-artwork.is-active .oracle-orbit-inner {
+  animation-duration: 12s;
+}
+
+.oracle-artwork.is-active .oracle-halo {
+  animation-duration: 1.5s;
+}
+
+.oracle-artwork.is-active .oracle-image {
+  filter: drop-shadow(0 0 15px #c9a45d) drop-shadow(0 0 30px #753bb5);
+}
+
+/* =========================
+   GOTHIC BUTTONS
+   ========================= */
+
+.gothic-button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 15px 26px;
+
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: #21182b;
+  color: var(--gold-light);
+
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(201, 164, 93, 0.08);
+
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+
+.gothic-button::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid currentColor;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.gothic-button-symbol {
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.gothic-button-text {
+  position: relative;
+  z-index: 1;
+}
+
+.gothic-button--gold {
+  background: linear-gradient(135deg, #21180e, #59401e, #21180e);
+  color: #f4dfad;
+}
+
+.gothic-button--astral {
+  background: linear-gradient(135deg, #140e20, #39234f, #140e20);
+  border-color: #9570bc;
+  color: #e1cbff;
+}
+
+.gothic-button--burgundy {
+  background: linear-gradient(135deg, #241018, #481b2b, #241018);
+  border-color: #a96976;
+  color: var(--parchment);
+}
+
+.gothic-button--ghost {
+  background: rgba(9, 7, 16, 0.65);
+  border-color: #6e5c42;
+  color: var(--text-secondary);
+}
+
+.gothic-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 20px rgba(201, 164, 93, 0.08),
+    0 0 25px rgba(201, 164, 93, 0.24);
+}
+
+.gothic-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* =========================
+   GOTHIC FRAME
+   ========================= */
+
+.gothic-frame {
+  position: relative;
+  padding: 36px 28px 28px;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(
+    160deg,
+    rgba(25, 17, 37, 0.96),
+    rgba(9, 7, 16, 0.96)
+  );
+  box-shadow:
+    inset 0 0 45px rgba(0, 0, 0, 0.45),
+    0 12px 50px rgba(0, 0, 0, 0.4);
+}
+
+.gothic-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+.gothic-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-color: var(--gold);
+  border-style: double;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.gothic-corner.top-left {
+  top: -3px;
+  left: -3px;
+  border-top-width: 4px;
+  border-left-width: 4px;
+}
+
+.gothic-corner.top-right {
+  top: -3px;
+  right: -3px;
+  border-top-width: 4px;
+  border-right-width: 4px;
+}
+
+.gothic-corner.bottom-left {
+  bottom: -3px;
+  left: -3px;
+  border-bottom-width: 4px;
+  border-left-width: 4px;
+}
+
+.gothic-corner.bottom-right {
+  bottom: -3px;
+  right: -3px;
+  border-bottom-width: 4px;
+  border-right-width: 4px;
+}
+
+.gothic-frame-crest {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+}
+
+.gothic-frame-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px #c9a45d66);
+}
+
+.gothic-frame-title {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--gold-light);
+  font-size: 24px;
+}
+
+.gothic-frame-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 700px) {
+  .astral-landscape {
+    background-image: url("/assets/backgrounds/mobile.webp");
+  }
+
+  .gothic-frame {
+    padding: 30px 20px 24px;
+  }
+
+  .gothic-button {
+    min-height: 54px;
+    padding: 14px 18px;
+    font-size: 14px;
+  }
+
+  .ash-particle:nth-child(n + 21) {
+    display: none;
+  }
+}
+
+/* =========================
+   LAWS OF FATE
+   ========================= */
+
+.fate-settings {
+  margin: 28px 0;
+  padding: 22px 16px;
+  border: 1px solid #665139;
+  background: linear-gradient(150deg, #21132fdd, #090710ee);
+}
+
+.fate-settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e9ce94;
+}
+
+.fate-settings-heading h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.fate-settings-description {
+  margin: 12px 0 24px;
+  color: #bcb0c7;
+  font-size: 13px;
+  text-align: center;
+}
+
+.fate-setting-block {
+  padding: 20px 0;
+  border-top: 1px solid #c9a45d33;
+  text-align: center;
+}
+
+.fate-setting-block > img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+
+.fate-setting-block > label {
+  color: #e9ce94;
+  font-size: 14px;
+}
+
+.fate-setting-value {
+  margin: 12px 0;
+  color: #f4dfad;
+  font-family: var(--font-heading);
+  font-size: 38px;
+  text-shadow: 0 0 20px #c9a45d33;
+}
+
+.game-container .fate-setting-block input[type="range"] {
+  appearance: auto;
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 18px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  accent-color: #c9a45d;
+  cursor: pointer;
+}
+
+.fate-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 0;
+}
+
+.fate-presets button {
+  min-width: 40px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #665139;
+  border-radius: 2px;
+  background: #090710;
+  color: #c4b8ce;
+  cursor: pointer;
+}
+
+.fate-presets button.active {
+  border-color: #c9a45d;
+  background: #49351d;
+  color: #f4dfad;
+  box-shadow: 0 0 12px #c9a45d22;
+}
+
+.fate-setting-block small {
+  display: block;
+  color: #c4b8ce;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fate-mechanics {
+  padding-top: 20px;
+  border-top: 1px solid #c9a45d33;
+}
+
+.fate-mechanics h4 {
+  margin: 0 0 18px;
+  color: #e9ce94;
+  text-align: center;
+  font-family: var(--font-heading);
+}
+
+.game-container .fate-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #c9a45d18;
+  color: #e0d7e7;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.game-container .fate-toggle input {
+  position: absolute;
+  right: 0;
+  width: 44px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fate-toggle-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid #665139;
+  border-radius: 20px;
+  background: #090710;
+  pointer-events: none;
+  transition: background 0.2s;
+}
+
+.fate-toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #857b8b;
+  transition: transform 0.2s;
+}
+
+.fate-toggle input:checked + .fate-toggle-track {
+  background: #49351d;
+  border-color: #c9a45d;
+}
+
+.fate-toggle input:checked + .fate-toggle-track::after {
+  transform: translateX(20px);
+  background: #e9ce94;
+}
+
+.fate-toggle input:focus-visible + .fate-toggle-track {
+  outline: 2px solid #c4a2ef;
+  outline-offset: 3px;
+}
+
+.fate-settings button:disabled,
+.fate-settings input:disabled {
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .fate-settings {
+    padding: 18px 12px;
+  }
+
+  .fate-settings-heading h3 {
+    font-size: 20px;
+  }
+}
