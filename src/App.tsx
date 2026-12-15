@@ -359,7 +359,7 @@ function App() {
               </GothicButton>
             </GothicFrame>
           </div>
-        ) : room.status === "playing" && room.phase === "fate_selection" ? (
+        ) : room.status === "playing" && (room.phase === "fate_selection" || room.phase === "fate_reveal") ? (
           <>
             {playerId ? <FateSelection room={room} playerId={playerId} /> : <p>Определяем участника...</p>}
             <GothicButton variant="ghost" onClick={() => {

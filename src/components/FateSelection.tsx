@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { drawFateOptions, type FateDraw } from "../game/draw";
-import { DECKS, DECK_CATEGORIES } from "../game/decks";
-import type { GameRoom, FateCategory } from "../types/room";
+import { DECK_CATEGORIES, getCard } from "../game/decks";
+import type { GameRoom, FateCategory, PlayerFate } from "../types/room";
 
 import { createFateCircle, getFateTarget } from "../game/fate";
 
+import { requestFate, type FateStatus } from "../services/fate";
 import GothicFrame from "./GothicFrame";
 
 import "../styles/fate.css";
 import "../styles/fate-options.css";
+import "../styles/fate-revelation.css";
 
 type Props = {
   room: GameRoom;
@@ -48,11 +50,6 @@ function loadDraft(key: string, room: GameRoom, playerId: string): { options: Fa
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
     for (const category of DECK_CATEGORIES) {
-      const ids = saved?.options?.[category];
-      if (Array.isArray(ids) && ids.length === 3 && new Set(ids).size === 3) {
-        const cards = ids.map(id => DECKS[category].find(card => card.id === id));
-        if (cards.every(card => card !== undefined)) options[category] = cards;
-      }
       const choice = saved?.selected?.[category];
       if (options[category].some(card => card.id === choice)) selected[category] = choice;
     }
@@ -67,6 +64,29 @@ function FateDraft({ room, playerId, storageKey }: Props & { storageKey: string 
   const [draft] = useState(() => loadDraft(storageKey, room, playerId));
   const [selected, setSelected] = useState<Choices>(draft.selected);
   const [active, setActive] = useState<FateCategory | null>(null);
+  const [status, setStatus] = useState<FateStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+    async function poll() {
+      try {
+        const next = await requestFate(room);
+        if (!cancelled) { setStatus(old => old?.revealed || (old?.ownChoices && !next.ownChoices) ? old : next); setError(""); }
+      } catch (e) { if (!cancelled) setError(String(e)); }
+      if (!cancelled) timer = setTimeout(poll, 4000);
+    }
+    void poll();
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [room.code, room.createdAt]);
+  async function seal() {
+    if (busy || !status || status.ownChoices || count !== 5 || !window.confirm("Запечатать судьбу? Изменить выбор будет невозможно.")) return;
+    setBusy(true); setError("");
+    try { setStatus(await requestFate(room, selected as PlayerFate)); setActive(null); }
+    catch (e) { setError(String(e)); }
+    finally { setBusy(false); }
+  }
   const options = draft.options;
   useEffect(() => {
     try {
@@ -89,6 +109,32 @@ function FateDraft({ room, playerId, storageKey }: Props & { storageKey: string 
     );
   }
 
+  if (status?.ownChoices || status?.revealed) return (
+    <GothicFrame title={status.revealed ? "Судьба раскрыта" : "Судьба запечатана"} className="fate-selection-panel">
+      <div className="fate-ceremony">
+        <div className="eyebrow">{status.revealed ? "THE REVELATION OF FATE" : "THE SEAL OF FATE"}</div>
+        <img className="fate-ceremony-seal" src="/assets/ui/seal.png" alt="" />
+        {status.revealed ? (
+          <div className="fate-revelation">
+            <p className="fate-ceremony-line">Чужая воля начертала твой путь.</p>
+            {status.received && <dl className="fate-revelation-list">
+              {categories.map((c, i) => <div className="fate-revelation-row" key={c.id} style={{ animationDelay: `${i * 120}ms` }}>
+                <dt><span aria-hidden="true">{["♛", "✧", "◇", "✦", "☾"][i]}</span>{c.title}</dt>
+                <dd>{getCard(c.id, status.received![c.id])?.ru ?? "—"}</dd>
+              </div>)}
+            </dl>}
+            {!status.received && <p>Ожидаем раскрытия характеристик…</p>}
+          </div>
+        ) : (
+          <div className="fate-waiting">
+            <p>{status.sealedIds.length} / {Object.keys(room.players).length} · Печатей</p>
+            {Object.values(room.players).map(p => <p key={p.uid}>{p.name} — {status.sealedIds.includes(p.uid) ? "✦ Запечатано" : "Выбирает судьбу…"}</p>)}
+          </div>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </div>
+    </GothicFrame>
+  );
   const portrait = String((target.portraitId ?? 0) + 1).padStart(2, "0");
 
   return (
@@ -115,7 +161,7 @@ function FateDraft({ room, playerId, storageKey }: Props & { storageKey: string 
       <div className="fate-deck-grid">
         {categories.map((category) => (
           <div className="fate-deck" key={category.id}>
-            <button type="button" className="fate-deck-art fate-open" aria-expanded={active === category.id} onClick={() => setActive(active === category.id ? null : category.id)}>
+            <button type="button" className="fate-deck-art fate-open" disabled={busy || !status} aria-expanded={active === category.id} onClick={() => setActive(active === category.id ? null : category.id)}>
               <img
                 src={`/assets/cards/${category.id}.webp`}
                 alt={category.title}
@@ -133,7 +179,7 @@ function FateDraft({ room, playerId, storageKey }: Props & { storageKey: string 
         <section className="fate-options" aria-label="Варианты судьбы">
           <h3>{categories.find(category => category.id === active)?.title}</h3>
           {options[active].map(card => (
-            <button type="button" key={card.id} aria-pressed={selected[active] === card.id}
+            <button type="button" key={card.id} disabled={busy || !status} aria-pressed={selected[active] === card.id}
               onClick={() => { setSelected(previous => ({ ...previous, [active]: card.id })); setActive(null); }}>
               {card.ru}
             </button>
@@ -149,12 +195,14 @@ function FateDraft({ room, playerId, storageKey }: Props & { storageKey: string 
         <div className="fate-progress-track"><div style={{ width: `${count * 20}%`, height: "100%", background: "#c9a45d", transition: "width .3s" }} /></div>
       </div>
 
-      <button className="fate-seal-button" type="button" disabled>
-        ✦ Запечатать судьбу ✦
+      <button className="fate-seal-button" type="button" disabled={busy || !status || count !== 5} onClick={seal}>
+        {busy ? "Запечатывание…" : "✦ Запечатать судьбу ✦"}
       </button>
 
+      {!status && <p>Связь с Оракулом…</p>}
+      {error && <p role="alert">{error}</p>}
       <p className="fate-secret-note">
-        Черновик сохраняется в этой вкладке. Запечатывание подключим следующим обновлением.
+        Черновик сохраняется в этой вкладке. После печати выбор необратим.
       </p>
     </GothicFrame>
   );

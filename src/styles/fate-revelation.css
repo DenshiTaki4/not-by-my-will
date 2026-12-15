@@ -1,0 +1,14 @@
+
+/* Revelation of Fate */
+.fate-ceremony { max-width: 650px; margin: 0 auto; padding: 0 4px 8px; }
+.fate-ceremony-seal { display:block; width:86px; max-width:30%; height:auto; margin:8px auto; }
+.fate-ceremony-line { color:#c4a2ef; font-style:italic; margin:8px 0 12px; font-size:14px; }
+.fate-revelation-list { margin:0 auto; padding:0; border-top:1px solid #c9a45d55; }
+.fate-revelation-row { display:grid; grid-template-columns: minmax(125px,  .8fr) minmax(0, 2fr); align-items:center; gap:12px; padding:10px 8px; border-bottom:1px solid #c9a45d33; text-align:left; animation:fate-reveal-in .5s ease-out both; }
+.fate-revelation-row dt { color:#e9ce94; font-family:var(--font-heading); font-size:12px; letter-spacing:.06em; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+.fate-revelation-row dt span { font-size:19px; width:24px; text-align:center; flex:none; color:#c9a45d; }
+.fate-revelation-row dd { margin:0; color:#f4ebdd; font-family:var(--font-heading); font-size:clamp(15px, 2vw, 19px); line-height:1.35; overflow-wrap:anywhere; }
+.fate-waiting p { margin:8px 0; }
+@keyframes fate-reveal-in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:480px) { .fate-revelation-row { grid-template-columns:1fr; gap:3px; padding:8px 4px; } .fate-revelation-row dd { padding-left:32px; } .fate-ceremony-seal { width:72px; } }
+@media(prefers-reduced-motion:reduce) { .fate-revelation-row { animation:none; } }
