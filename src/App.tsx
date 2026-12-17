@@ -11,6 +11,7 @@ import {
   startGame,
 } from "./services/room";
 import { isPlayerReady, areAllPlayersReady } from "./game/fate";
+import AdventureScreen from "./components/AdventureScreen";
 import FateSelection from "./components/FateSelection";
 import RoomSettingsPanel from "./components/RoomSettingsPanel";
 import type { GameRoom, RoomSettings } from "./types/room";
@@ -359,6 +360,8 @@ function App() {
               </GothicButton>
             </GothicFrame>
           </div>
+        ) : room.status === "playing" && room.phase === "mission" ? (
+          <><AdventureScreen room={room} playerId={playerId}/><GothicButton variant="ghost" onClick={returnToMenu}>Вернуться к вратам</GothicButton></>
         ) : room.status === "playing" && (room.phase === "fate_selection" || room.phase === "fate_reveal") ? (
           <>
             {playerId ? <FateSelection room={room} playerId={playerId} /> : <p>Определяем участника...</p>}

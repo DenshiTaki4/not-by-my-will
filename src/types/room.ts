@@ -44,6 +44,8 @@ export interface GameRoom {
   phase?: GamePhase;
   createdAt: number;
 
+  fateAccepted?: Record<string, boolean>;
+  adventure?: { order: string[]; turn: number; missionId: string; usedMissionIds: string[]; fate: PlayerFate };
   currentRound: number;
   currentPlayerId: string;
 

@@ -6,6 +6,7 @@ import type { GameRoom, FateCategory, PlayerFate } from "../types/room";
 import { createFateCircle, getFateTarget } from "../game/fate";
 
 import { requestFate, type FateStatus } from "../services/fate";
+import { acceptFate } from "../services/adventure";
 import GothicFrame from "./GothicFrame";
 
 import "../styles/fate.css";
@@ -123,6 +124,10 @@ function FateDraft({ room, playerId, storageKey }: Props & { storageKey: string 
                 <dd>{getCard(c.id, status.received![c.id])?.ru ?? "—"}</dd>
               </div>)}
             </dl>}
+            {status.received && <div className="adventure-accept">
+              <button className="fate-seal-button" disabled={busy || !!room.fateAccepted?.[playerId] || room.phase !== "fate_reveal"} onClick={async () => {setBusy(true);setError("");try {await acceptFate(room);} catch(e){setError(String(e));} finally{setBusy(false);}}}>{room.fateAccepted?.[playerId] ? "Судьба принята" : busy ? "Подтверждение…" : "✦ Принять свою судьбу ✦"}</button>
+              {room.fateAccepted?.[playerId] && <p>Оракул ожидает остальных странников… {Object.values(room.players).filter(p=>room.fateAccepted?.[p.uid]).length} / {Object.keys(room.players).length}</p>}
+            </div>}
             {!status.received && <p>Ожидаем раскрытия характеристик…</p>}
           </div>
         ) : (
