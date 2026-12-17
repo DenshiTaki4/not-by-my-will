@@ -45,7 +45,8 @@ export interface GameRoom {
   createdAt: number;
 
   fateAccepted?: Record<string, boolean>;
-  adventure?: { order: string[]; turn: number; missionId: string; usedMissionIds: string[]; fate: PlayerFate; startedAt?: number; endsAt?: number; twistId?: string; twistAt?: number; usedTwistIds?: string[]; sealedStory?: {text:string;sealedAt:number;authorId:string}; judgmentStatus?: "pending" };
+  adventure?: { order: string[]; turn: number; missionId: string; usedMissionIds: string[]; fate: PlayerFate; startedAt?: number; endsAt?: number; twistId?: string; twistAt?: number; usedTwistIds?: string[]; sealedStory?: {text:string;sealedAt:number;authorId:string}; rewardGranted?: boolean; judgmentStatus?: "pending" };
+  marketReady?: Record<string, boolean>;
   currentRound: number;
   currentPlayerId: string;
 

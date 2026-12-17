@@ -11,6 +11,7 @@ import {
   startGame,
 } from "./services/room";
 import { isPlayerReady, areAllPlayersReady } from "./game/fate";
+import CircleBreak from "./components/CircleBreak";
 import AdventureScreen from "./components/AdventureScreen";
 import FateSelection from "./components/FateSelection";
 import RoomSettingsPanel from "./components/RoomSettingsPanel";
@@ -360,6 +361,8 @@ function App() {
               </GothicButton>
             </GothicFrame>
           </div>
+        ) : (room.phase === "intermission" || room.status === "finished") ? (
+          <><CircleBreak key={`${room.code}:${room.currentRound}`} room={room} playerId={playerId}/><GothicButton variant="ghost" onClick={returnToMenu}>Вернуться к вратам</GothicButton></>
         ) : room.status === "playing" && room.phase === "mission" ? (
           <><AdventureScreen room={room} playerId={playerId}/><GothicButton variant="ghost" onClick={returnToMenu}>Вернуться к вратам</GothicButton></>
         ) : room.status === "playing" && (room.phase === "fate_selection" || room.phase === "fate_reveal") ? (
