@@ -1,0 +1,1 @@
+25.2 preview: extract into project root. Two original images; other worlds use existing main background. No server changes. npm run build; npm run dev. Mission IDs 037 and 062 demonstrate the two scenes. No external reference images included.
